@@ -20,7 +20,7 @@ export const secondaryApp = initializeApp(FIREBASE_CONFIG, "AdminCreatorApp");
 export const secondaryAuth = getAuth(secondaryApp);
 secondaryAuth.languageCode = "de";
 
-export const SUPER_ADMIN_UID = "c9RRasTzUPWW1SvNzKEMoLYdu753";
+export const SUPER_ADMIN_UID = "0PqRGigW1ghKTYFzPQCNCaCWJIQ2";
 export const TECH_EMAIL_DOMAIN = "@tippspiel.eht-elmshorn.local";
 export const TIPP_SESSION_STORAGE_KEY = "eht_tippspiel_active_uid";
 export const MAX_VOTING_ITEMS = 15;
