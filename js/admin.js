@@ -1130,7 +1130,7 @@ export function initAdminModule(showOnlyView) {
       loginForm.reset();
       openAdminDashboard(roleInfo.isSuperAdmin, showOnlyView);
     } catch (err) {
-      setStatusMessage(loginErrEl, "Login fehlgeschlagen.", "error");
+      setStatusMessage(loginErrEl, "Fehler: " + (err.code || err.message), "error");
     }
   });
 
