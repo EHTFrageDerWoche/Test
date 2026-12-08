@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elmshorner HT – Team-Zone, Votings &amp; Tippspiel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. STARTFENSTER -->
+  <div id="home-view" class="container">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+    </div>
+
+    <div id="home-live-badge" class="status-pill ranking">
+      <span>🏆 Top 5 Rankings online</span>
+    </div>
+
+    <h1>Was geht ab beim EHT? 🤾‍♂️</h1>
+    <p class="subtitle">Drop deine Fragen &amp; Challenge-Ideen, stimm bei den Votings ab oder tipp die Spiele unserer mA1 &amp; mA2.</p>
+
+    <div class="home-choice-grid">
+      <button type="button" id="go-to-form-btn" class="home-choice-card primary-card">
+        <span class="choice-emoji-badge" aria-hidden="true">💬</span>
+        <span class="home-choice-title">Fragen &amp; Ideen</span>
+        <span class="home-choice-desc">Stell deine Frage oder schlag eine Challenge vor</span>
+        <span class="choice-cta">Jetzt raushauen →</span>
+      </button>
+
+      <button type="button" id="go-to-votings-btn" class="home-choice-card secondary-card">
+        <span class="choice-emoji-badge" aria-hidden="true">🔥</span>
+        <span class="home-choice-title">Votings</span>
+        <span class="home-choice-desc" id="home-voting-subtitle">Abstimmen &amp; Top 5 Rankings checken</span>
+        <span class="choice-cta">Zu den Votings →</span>
+      </button>
+
+      <button type="button" id="go-to-tippspiel-btn" class="home-choice-card secondary-card full-span">
+        <span class="choice-emoji-badge" aria-hidden="true">🎯</span>
+        <span class="home-choice-title">Fan-Tippspiel (mA1 &amp; mA2)</span>
+        <span class="home-choice-desc">Tippe Ergebnis &amp; Top-Torschützen zum nächsten Spiel – kostenlos &amp; ohne Einsatz!</span>
+        <span class="choice-cta">Zum Tippspiel &amp; zur Tabelle →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. FORMULAR-FENSTER -->
+  <div id="form-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" id="back-from-form" class="top-back-pill">← Zurück</button>
+    </div>
+
+    <h1 id="form-heading">Drop deine Frage ❓</h1>
+    <p class="subtitle">Such dir eine Kategorie aus – komplett anonym oder mit deinem Namen.</p>
+
+    <form id="question-form">
+      <label class="field-label">Worum geht's?</label>
+      <div class="category-group">
+        <label class="category-option">
+          <input type="radio" name="question-category" value="frage_der_woche" checked>
+          <span class="cat-emoji">❓</span>
+          <span>Frage der Woche</span>
+        </label>
+        <label class="category-option">
+          <input type="radio" name="question-category" value="challenge">
+          <span class="cat-emoji">⚡</span>
+          <span>Challenge-Idee</span>
+        </label>
+        <label class="category-option full-width">
+          <input type="radio" name="question-category" value="community">
+          <span class="cat-emoji">🗣️</span>
+          <span>Community Frage an die Mannschaft</span>
+        </label>
+      </div>
+
+      <label id="question-label" class="field-label" for="question-text">Deine Frage</label>
+      <div class="textarea-wrap">
+        <textarea id="question-text" maxlength="300" placeholder="Was wolltest du die Jungs schon immer mal fragen?" required></textarea>
+        <span id="char-counter" class="char-counter">0 / 300</span>
+      </div>
+
+      <label class="anon-toggle-card" for="anon-checkbox">
+        <div class="anon-toggle-info">
+          <span class="emoji-lg">🥷</span>
+          <div>
+            <div class="anon-toggle-title">Anonym bleiben</div>
+            <div class="anon-toggle-sub" id="anon-status-hint">Dein Name bleibt geheim</div>
+          </div>
+        </div>
+        <span class="switch-wrapper">
+          <input type="checkbox" id="anon-checkbox" checked>
+          <span class="switch-slider"></span>
+        </span>
+      </label>
+
+      <div id="name-wrapper" class="hidden">
+        <label class="field-label" for="sender-name">Dein Name</label>
+        <input type="text" id="sender-name" maxlength="50" placeholder="Wie heißt du?">
+      </div>
+
+      <button type="submit" id="submit-btn">Frage absenden 🚀</button>
+
+      <p class="form-privacy-note">
+        Informationen zur Verarbeitung deiner Eingabe findest du in unserer <button type="button" id="open-datenschutz-from-form" class="inline-link-btn">Datenschutzerklärung</button>.
+      </p>
+    </form>
+    <p id="form-status" class="status-msg"></p>
+  </div>
+
+  <!-- 3. VOTINGS-AUSWAHLFENSTER -->
+  <div id="votings-hub-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" id="back-from-votings-hub" class="top-back-pill">← Zurück</button>
+    </div>
+
+    <h1>Votings &amp; Rankings 🏆</h1>
+    <p class="subtitle" id="votings-hub-subtitle">Wähle einen Bereich aus:</p>
+
+    <div class="voting-buttons-row">
+      <button type="button" id="open-voting-fdw-btn" class="side-by-side-btn">
+        <span class="btn-emoji">❓</span>
+        <span id="btn-fdw-label">Top Frage der Woche wählen</span>
+      </button>
+      <button type="button" id="open-voting-challenge-btn" class="side-by-side-btn">
+        <span class="btn-emoji">⚡</span>
+        <span id="btn-challenge-label">Top Challenge wählen</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. DETAIL-FENSTER 1: VOTING FRAGE DER WOCHE -->
+  <div id="voting-fdw-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" class="top-back-pill back-to-votings-btn">← Votings</button>
+    </div>
+
+    <h1 id="voting-fdw-title">Top Frage der Woche wählen</h1>
+    <div id="voting-fdw-banner" class="voting-banner open">Lade Status...</div>
+    <div id="voting-fdw-content">Lade Fragen...</div>
+  </div>
+
+  <!-- 5. DETAIL-FENSTER 2: VOTING CHALLENGE-IDEEN -->
+  <div id="voting-challenge-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" class="top-back-pill back-to-votings-btn">← Votings</button>
+    </div>
+
+    <h1 id="voting-challenge-title">Top Challenge wählen</h1>
+    <div id="voting-challenge-banner" class="voting-banner open">Lade Status...</div>
+    <div id="voting-challenge-content">Lade Challenge-Ideen...</div>
+  </div>
+
+  <!-- 6. TIPPSPIEL-FENSTER -->
+  <div id="tippspiel-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" id="back-from-tippspiel" class="top-back-pill">← Zurück</button>
+    </div>
+
+    <h1>Fan-Tippspiel 🎯</h1>
+    <p class="subtitle">Reines Spaß-Tippspiel unter Fans – komplett kostenlos, ohne Einsatz und ohne Belohnung.</p>
+
+    <div id="tipp-auth-section">
+      <div id="tipp-admin-info-banner" class="admin-notice-banner hidden">
+        Du bist aktuell im Admin-Bereich angemeldet. Admins nehmen nicht automatisch am Tippspiel teil – bitte logge dich hier mit deinem Tippspiel-Konto ein oder registriere dich für das Tippspiel.
+      </div>
+
+      <div id="tipp-auth-tabs" class="segmented-tabs">
+        <button type="button" id="tab-tipp-login" class="segmented-tab active">Einloggen</button>
+        <button type="button" id="tab-tipp-register" class="segmented-tab">Registrieren</button>
+      </div>
+
+      <form id="tipp-login-form">
+        <label class="field-label" for="tipp-login-identifier">Benutzername oder E-Mail</label>
+        <input type="text" id="tipp-login-identifier" autocomplete="username" placeholder="Dein Benutzername oder deine E-Mail" required>
+
+        <label class="field-label" for="tipp-login-password">Passwort</label>
+        <input type="password" id="tipp-login-password" autocomplete="current-password" placeholder="Dein Passwort" required>
+
+        <div class="forgot-pw-row">
+          <button type="button" id="open-forgot-pw-btn" class="subtle-link-btn">Passwort vergessen?</button>
+        </div>
+
+        <button type="submit" id="tipp-login-submit">Einloggen &amp; tippen 🎯</button>
+      </form>
+
+      <div id="tipp-reset-panel" class="reset-card-box hidden">
+        <h3>Passwort zurücksetzen 🔑</h3>
+        <p>
+          Gib die E-Mail-Adresse ein, die du bei der Registrierung freiwillig hinterlegt hast. Wir senden dir sofort einen Link zum Festlegen eines neuen Passworts.
+        </p>
+        <form id="tipp-reset-form">
+          <label class="field-label" for="tipp-reset-email">Deine hinterlegte E-Mail-Adresse</label>
+          <input type="email" id="tipp-reset-email" autocomplete="email" placeholder="name@beispiel.de" required>
+          <button type="submit" id="tipp-reset-submit">Reset-Link per E-Mail senden</button>
+        </form>
+        <p class="text-xs-note">
+          Keine E-Mail hinterlegt? Melde dich kurz beim EHT-Admin, damit dein Konto zurückgesetzt werden kann.
+        </p>
+        <button type="button" id="close-forgot-pw-btn" class="secondary">← Zurück zum Login</button>
+      </div>
+
+      <form id="tipp-register-form" class="hidden">
+        <label class="field-label" for="tipp-reg-username">Benutzername wählen</label>
+        <input type="text" id="tipp-reg-username" minlength="3" maxlength="20" placeholder="z.B. EHT_Supporter (3–20 Zeichen)" required>
+
+        <label class="field-label" for="tipp-reg-email">
+          E-Mail-Adresse <span class="optional-tag">(optional – für Passwort-Wiederherstellung)</span>
+        </label>
+        <input type="email" id="tipp-reg-email" autocomplete="email" placeholder="Leer lassen, wenn du keine angeben möchtest">
+        <p class="field-hint">
+          Nicht verpflichtend. Wenn du eine E-Mail angibst, kannst du dein Passwort jederzeit selbst zurücksetzen und dich damit einloggen. <strong>Hinweis für Jugendliche unter 16 Jahren:</strong> Bitte gib deine E-Mail-Adresse nur mit Einwilligung deiner Eltern bzw. Erziehungsberechtigten an (Art. 8 DSGVO).
+        </p>
+
+        <label class="field-label" for="tipp-reg-password">Passwort erstellen</label>
+        <input type="password" id="tipp-reg-password" minlength="6" autocomplete="new-password" placeholder="Mindestens 6 Zeichen" required>
+
+        <label class="privacy-consent-row">
+          <input type="checkbox" id="tipp-privacy-check" required>
+          <span>
+            Ich habe die <button type="button" id="toggle-privacy-info" class="inline-link-btn">Datenschutzhinweise</button> gelesen und willige ein, dass mein Benutzername und meine Tipps (sowie optional meine E-Mail-Adresse; bei Personen unter 16 Jahren mit Zustimmung der Eltern) für das kostenlose Tippspiel gespeichert werden.
+          </span>
+        </label>
+
+        <div id="privacy-info-box" class="privacy-box hidden">
+          <h4>Datenschutzhinweise (DSGVO) – EHT Fan-Tippspiel</h4>
+          <ul>
+            <li><strong>Datensparsamkeit:</strong> Für die Teilnahme reicht ein frei wählbarer Benutzername (Pseudonym). Die Angabe einer E-Mail-Adresse ist freiwillig und dient ausschließlich zum Zurücksetzen eines vergessenen Passworts.</li>
+            <li><strong>Minderjährige (Art. 8 DSGVO):</strong> Personen unter 16 Jahren dürfen eine freiwillige E-Mail-Adresse nur mit Zustimmung ihrer Erziehungsberechtigten hinterlegen.</li>
+            <li><strong>Zweck:</strong> Deine Daten (Benutzername, verschlüsseltes Passwort, abgegebene Tipps, erspielte Punkte und ggf. optionale E-Mail) werden ausschließlich zur Durchführung dieses kostenlosen Fan-Tippspiels ohne Einsatz oder Gewinne verwendet.</li>
+            <li><strong>Speicherung:</strong> Die Speicherung erfolgt über Google Firebase (Authentication &amp; Cloud Firestore). Deine optionale E-Mail-Adresse wird nicht in der öffentlichen Tabelle angezeigt.</li>
+            <li><strong>Widerruf &amp; Löschung:</strong> Du kannst dein Konto samt allen Tipps und Punkten jederzeit nach dem Login unter <em>„Mein Konto“</em> vollständig entfernen.</li>
+          </ul>
+        </div>
+
+        <button type="submit" id="tipp-reg-submit">Konto erstellen 🚀</button>
+      </form>
+
+      <p id="tipp-auth-msg" class="status-msg"></p>
+    </div>
+
+    <div id="tipp-main-section" class="hidden">
+      <div class="user-status-bar">
+        <div>
+          <span>Angemeldet als <span id="tipp-current-username" class="user-name-pill">@Fan</span></span>
+          <span id="recovery-active-badge" class="recovery-active-badge hidden">✉️ E-Mail aktiv</span>
+        </div>
+        <div class="user-bar-actions">
+          <button type="button" id="toggle-account-drawer-btn" class="mini-pill-btn blue-outline">⚙️ Mein Konto</button>
+          <button type="button" id="tipp-logout-btn" class="mini-pill-btn">Logout</button>
+        </div>
+      </div>
+
+      <div id="account-settings-drawer" class="account-settings-drawer hidden">
+        <div class="account-drawer-header">
+          <h3>Mein Konto &amp; Einstellungen</h3>
+          <button type="button" id="close-account-drawer-btn" class="mini-pill-btn">Schließen ✕</button>
+        </div>
+
+        <div class="account-info-card">
+          <div class="account-info-row">
+            <span class="account-info-key">Benutzername</span>
+            <span class="account-info-val" id="acc-info-username">@Fan</span>
+          </div>
+          <div class="account-info-row">
+            <span class="account-info-key">E-Mail-Adresse</span>
+            <span class="account-info-val" id="acc-info-email">Keine hinterlegt</span>
+          </div>
+          <div class="account-info-row">
+            <span class="account-info-key">Registriert seit</span>
+            <span class="account-info-val" id="acc-info-created">–</span>
+          </div>
+          <div class="account-info-row">
+            <span class="account-info-key">Aktuelle Punkte</span>
+            <span class="account-info-val" id="acc-info-points">mA1: 0 Pkt. • mA2: 0 Pkt.</span>
+          </div>
+        </div>
+
+        <div class="account-sub-section">
+          <h4 id="acc-email-heading">E-Mail-Adresse verwalten</h4>
+          <p class="sub-desc" id="acc-email-desc">
+            Hinterlege oder ändere deine E-Mail-Adresse für Login und Passwort-Wiederherstellung.
+          </p>
+
+          <div id="acc-admin-email-lock-notice" class="admin-notice-banner hidden mb-0">
+            Diese E-Mail-Adresse ist gleichzeitig dein Admin-Login und kann hier nicht entfernt oder geändert werden. Dein Passwort kannst du unten jedoch jederzeit ändern.
+          </div>
+
+          <div id="acc-email-controls">
+            <form id="acc-update-email-form">
+              <label class="field-label" for="acc-new-email-input" id="acc-new-email-label">Neue E-Mail-Adresse</label>
+              <input type="email" id="acc-new-email-input" autocomplete="email" placeholder="deine@email.de" required>
+
+              <label class="field-label" for="acc-email-current-pw">Aktuelles Passwort zur Bestätigung</label>
+              <input type="password" id="acc-email-current-pw" autocomplete="current-password" placeholder="Dein aktuelles Passwort" required>
+
+              <button type="submit" id="acc-update-email-submit" class="compact-btn">Bestätigungs-Link senden</button>
+            </form>
+
+            <div class="text-right-sm">
+              <button type="button" id="acc-refresh-email-status-btn" class="subtle-link-btn">
+                Link bereits bestätigt? Status jetzt aktualisieren ↻
+              </button>
+            </div>
+
+            <div id="acc-remove-email-box" class="email-remove-divider hidden">
+              label class="field-label text-danger-label">E-Mail-Adresse wieder löschen</label>
+              <p class="sub-desc mb-sm">
+                Entfernt deine E-Mail-Adresse aus deinem Konto. Danach meldest du dich wieder ausschließlich mit deinem Benutzernamen (<strong>@<span id="acc-remove-username-hint">Fan</span></strong>) an.
+              </p>
+              <form id="acc-remove-email-form">
+                <input type="password" id="acc-remove-email-pw" autocomplete="current-password" placeholder="Aktuelles Passwort eingeben" required>
+                <button type="submit" id="acc-remove-email-submit" class="secondary compact-btn btn-remove-email">
+                  E-Mail-Adresse aus Konto löschen
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <p id="acc-email-msg" class="status-msg status-msg-compact"></p>
+        </div>
+
+        <div class="account-sub-section">
+          <h4>Passwort ändern</h4>
+          <p class="sub-desc">Vergib ein neues Passwort mit mindestens 6 Zeichen.</p>
+          <form id="acc-change-pw-form">
+            <label class="field-label" for="acc-old-pw">Aktuelles Passwort</label>
+            <input type="password" id="acc-old-pw" autocomplete="current-password" placeholder="Aktuelles Passwort" required>
+
+            <label class="field-label" for="acc-new-pw">Neues Passwort</label>
+            <input type="password" id="acc-new-pw" minlength="6" autocomplete="new-password" placeholder="Mindestens 6 Zeichen" required>
+
+            <label class="field-label" for="acc-new-pw-confirm">Neues Passwort bestätigen</label>
+            <input type="password" id="acc-new-pw-confirm" minlength="6" autocomplete="new-password" placeholder="Neues Passwort wiederholen" required>
+
+            <button type="submit" id="acc-change-pw-submit" class="compact-btn">Passwort speichern 🔒</button>
+          </form>
+          <p id="acc-pw-msg" class="status-msg status-msg-compact"></p>
+        </div>
+
+        <div class="account-sub-section danger-zone-box">
+          <h4>Tippspiel-Konto löschen</h4>
+          <p class="sub-desc">
+            Löscht dein Tippspiel-Konto sowie alle deine abgegebenen Tipps und erspielten Punkte unwiderruflich.
+          </p>
+          <button type="button" id="tipp-delete-account-btn" class="full-danger-btn">Tippspiel-Konto endgültig löschen</button>
+        </div>
+      </div>
+
+      <div class="segmented-tabs">
+        <button type="button" id="team-tab-mA1" class="segmented-tab active">EHT mA1</button>
+        <button type="button" id="team-tab-mA2" class="segmented-tab">EHT mA2</button>
+      </div>
+
+      <!-- SPIEL-AUSWAHL BEI MEHREREN HOCHGELADENEN SPIELEN -->
+      <div id="fan-match-switcher" class="fan-match-switcher hidden"></div>
+
+      <div class="match-card">
+        <div class="match-card-top">
+          <span class="match-tag" id="match-team-badge">EHT mA1 • Nächstes Spiel</span>
+          <a id="match-handballnet-link" href="https://www.handball.net/team/92699?season_id=2627" target="_blank" rel="noopener noreferrer" class="handballnet-link">
+            handball.net ↗
+          </a>
+        </div>
+        <div class="match-teams-title" id="match-teams-title">Lade Spieldaten...</div>
+        <div class="match-kickoff-info" id="match-kickoff-info">Anwurf: Wird geladen...</div>
+        <div class="match-status-strip" id="match-status-strip">Status wird geprüft...</div>
+      </div>
+
+      <div id="tip-form-wrapper" class="tip-form-card">
+        <form id="tip-submit-form">
+          <label class="field-label">Ergebnis tippen</label>
+          <div class="score-inputs-grid">
+            <div class="score-team-box">
+              <div class="score-team-name" id="tip-home-label">Heim</div>
+              <input type="number" id="tip-home-goals" min="0" max="99" placeholder="0" required>
+            </div>
+            <div class="score-colon">:</div>
+            <div class="score-team-box">
+              <div class="score-team-name" id="tip-away-label">Gast</div>
+              <input type="number" id="tip-away-goals" min="0" max="99" placeholder="0" required>
+            </div>
+          </div>
+
+          <label class="field-label" for="tip-scorer-select">Meiste Tore für den EHT</label>
+          <select id="tip-scorer-select" class="styled-select" required>
+            <option value="">Bitte Spieler auswählen...</option>
+          </select>
+
+          <button type="submit" id="save-tip-btn">Tipp speichern 🎯</button>
+        </form>
+        <p id="tip-save-status" class="status-msg"></p>
+        <div id="my-tip-summary" class="my-tip-summary hidden"></div>
+      </div>
+
+      <details class="rules-accordion">
+        <summary>So werden die Punkte berechnet</summary>
+        <ul>
+          <li><strong>Exaktes Ergebnis:</strong> 5 Punkte</li>
+          <li><strong>Richtige Tordifferenz:</strong> 3 Punkte</li>
+          <li><strong>Richtige Tendenz (Sieg / Unentschieden):</strong> 2 Punkte</li>
+          <li><strong>Richtiger Top-Torschütze (meiste EHT-Tore):</strong> +3 Bonuspunkte</li>
+          <li><strong>Wichtig:</strong> Mit Spielbeginn (Anwurf) schließt das Voting automatisch.</li>
+        </ul>
+      </details>
+
+      <div class="leaderboard-card">
+        <div class="leaderboard-header">
+          <span id="leaderboard-title">Tabelle – EHT mA1</span>
+          <span id="leaderboard-user-count" class="count-badge">0 Tipper</span>
+        </div>
+        <div id="leaderboard-body">
+          <p class="empty-hint p-md">Lade Tabelle...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ADMIN-LOGIN -->
+  <div id="login-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" id="back-to-home" class="top-back-pill">← Start</button>
+    </div>
+
+    <h2>Admin-Bereich</h2>
+    <form id="login-form">
+      <label class="field-label" for="admin-email">E-Mail</label>
+      <input type="email" id="admin-email" required>
+      <label class="field-label" for="admin-password">Passwort</label>
+      <input type="password" id="admin-password" required>
+      <button type="submit">Einloggen</button>
+    </form>
+    <p id="login-error" class="status-msg text-error"></p>
+  </div>
+
+  <!-- 8. ADMIN-DASHBOARD -->
+  <div id="admin-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button id="logout-btn" class="top-back-pill">Logout</button>
+    </div>
+
+    <h2 class="mb-md">Admin-Zentrale</h2>
+
+    <div id="admin-tabs-bar" class="segmented-tabs">
+      <button type="button" id="admin-tab-questions" class="segmented-tab active">Fragen &amp; Votings</button>
+      <button type="button" id="admin-tab-tippspiel" class="segmented-tab">Tippspiel (mA1 &amp; mA2)</button>
+      <button type="button" id="admin-tab-admins" class="segmented-tab hidden">Admins</button>
+    </div>
+
+    <!-- ADMIN BEREICH 1: FRAGEN & VOTINGS -->
+    <div id="admin-section-questions">
+      <div class="admin-toolbar">
+        <label for="sort-mode">Sortierung:</label>
+        <select id="sort-mode">
+          <option value="priority" selected>Nach Wichtigkeit</option>
+          <option value="newest">Neueste zuerst</option>
+        </select>
+      </div>
+
+      <h3 class="list-heading">
+        <span>Frage der Woche</span>
+        <span id="count-fdw" class="count-badge">0</span>
+      </h3>
+
+      <div class="voting-admin-bar">
+        <span id="voting-fdw-selection-count">Voting-Auswahl: 0 / 15</span>
+        <button type="button" id="reset-voting-fdw-btn" class="reset-voting-btn">Voting-Auswahl zurücksetzen</button>
+      </div>
+
+      <div id="list-fdw">Lade Fragen...</div>
+
+      <h3 class="list-heading">
+        <span>Challenge-Ideen</span>
+        <span id="count-challenge" class="count-badge">0</span>
+      </h3>
+
+      <div class="voting-admin-bar">
+        <span id="voting-challenge-selection-count">Voting-Auswahl: 0 / 15</span>
+        <button type="button" id="reset-voting-challenge-btn" class="reset-voting-btn">Voting-Auswahl zurücksetzen</button>
+      </div>
+
+      <div id="list-challenge">Lade Challenge-Ideen...</div>
+
+      <h3 class="list-heading">
+        <span>Community Fragen an die Mannschaft</span>
+        <span id="count-community" class="count-badge">0</span>
+      </h3>
+      <div id="list-community">Lade Fragen...</div>
+    </div>
+
+    <!-- ADMIN BEREICH 2: TIPPSPIEL VERWALTEN (MEHRERE SPIELE + BEARBEITEN DARUNTER + TEILNEHMER) -->
+    <div id="admin-section-tippspiel" class="hidden">
+      <p class="subtitle mb-lg">
+        Stelle hier beliebig viele Spiele ein. Alle hochgeladenen Spiele erscheinen darunter und lassen sich über <strong>Bearbeiten</strong> anpassen oder auswerten.
+      </p>
+
+      <!-- EHT mA1 -->
+      <div class="admin-match-box">
+        <h4>EHT mA1 – Neues Spiel hochladen</h4>
+        <form id="admin-match-form-mA1">
+          <label class="field-label">Gegner</label>
+          <input type="text" id="admin-opp-mA1" placeholder="z.B. SG Flensburg-Handewitt" required>
+
+          <div class="two-col-grid">
+            <div>
+              <label class="field-label">Spielort</label>
+              <select id="admin-home-mA1" class="styled-select">
+                <option value="true">Heimspiel (EHT mA1 vs. Gegner)</option>
+                <option value="false">Auswärtsspiel (Gegner vs. EHT mA1)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Anwurf (Datum &amp; Uhrzeit)</label>
+              <input type="datetime-local" id="admin-kickoff-mA1" required>
+            </div>
+          </div>
+
+          <label class="field-label">handball.net Link (Team / Spielplan)</label>
+          <input type="text" id="admin-url-mA1" value="https://www.handball.net/team/92699?season_id=2627">
+
+          <label class="field-label">Kader für dieses Spiel (Spieler an-/abwählen oder hinzufügen)</label>
+          <div class="roster-admin-panel">
+            <div class="roster-panel-header">
+              <span id="admin-roster-count-mA1">22 / 22 Spieler aktiv</span>
+              <button type="button" id="admin-reset-roster-mA1" class="mini-pill-btn blue-outline">Standard-Kader laden</button>
+            </div>
+            <div id="admin-roster-grid-mA1" class="roster-checkbox-grid"></div>
+            <div class="add-player-row">
+              <input type="text" id="admin-new-player-mA1" placeholder="Neuen Spieler hinzufügen...">
+              <button type="button" id="admin-add-player-btn-mA1" class="add-player-btn">+ Hinzufügen</button>
+            </div>
+          </div>
+
+          <button type="submit">mA1-Spiel hochladen ⬆️</button>
+        </form>
+        <p id="admin-upload-msg-mA1" class="status-msg"></p>
+
+        <div class="admin-uploaded-header">
+          <span>Hochgeladene Spiele – EHT mA1</span>
+          <span id="admin-games-count-mA1" class="count-badge">0</span>
+        </div>
+        <div id="admin-games-list-mA1">
+          <p class="empty-hint">Lade Spiele...</p>
+        </div>
+      </div>
+
+      <!-- EHT mA2 -->
+      <div class="admin-match-box">
+        <h4>EHT mA2 – Neues Spiel hochladen</h4>
+        <form id="admin-match-form-mA2">
+          <label class="field-label">Gegner</label>
+          <input type="text" id="admin-opp-mA2" placeholder="z.B. HSV Hamburg" required>
+
+          <div class="two-col-grid">
+            <div>
+              <label class="field-label">Spielort</label>
+              <select id="admin-home-mA2" class="styled-select">
+                <option value="true">Heimspiel (EHT mA2 vs. Gegner)</option>
+                <option value="false">Auswärtsspiel (Gegner vs. EHT mA2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Anwurf (Datum &amp; Uhrzeit)</label>
+              <input type="datetime-local" id="admin-kickoff-mA2" required>
+            </div>
+          </div>
+
+          <label class="field-label">handball.net Link (Team / Spielplan)</label>
+          <input type="text" id="admin-url-mA2" value="https://www.handball.net/team/92698?season_id=2627&amp;phaseId=13403">
+
+          <label class="field-label">Kader für dieses Spiel (Spieler an-/abwählen oder hinzufügen)</label>
+          <div class="roster-admin-panel">
+            <div class="roster-panel-header">
+              <span id="admin-roster-count-mA2">22 / 22 Spieler aktiv</span>
+              <button type="button" id="admin-reset-roster-mA2" class="mini-pill-btn blue-outline">Standard-Kader laden</button>
+            </div>
+            <div id="admin-roster-grid-mA2" class="roster-checkbox-grid"></div>
+            <div class="add-player-row">
+              <input type="text" id="admin-new-player-mA2" placeholder="Neuen Spieler hinzufügen...">
+              <button type="button" id="admin-add-player-btn-mA2" class="add-player-btn">+ Hinzufügen</button>
+            </div>
+          </div>
+
+          <button type="submit">mA2-Spiel hochladen ⬆️</button>
+        </form>
+        <p id="admin-upload-msg-mA2" class="status-msg"></p>
+
+        <div class="admin-uploaded-header">
+          <span>Hochgeladene Spiele – EHT mA2</span>
+          <span id="admin-games-count-mA2" class="count-badge">0</span>
+        </div>
+        <div id="admin-games-list-mA2">
+          <p class="empty-hint">Lade Spiele...</p>
+        </div>
+      </div>
+
+      <!-- TIPPSPIEL-TEILNEHMER VERWALTEN -->
+      <div class="admin-match-box">
+        <div class="flex-between-center">
+          <h4 class="mt-0 mb-0">
+          <span id="admin-tipp-users-count" class="count-badge">0 Teilnehmer</span>
+        </div>
+        <input type="text" id="admin-tipp-user-search" placeholder="Teilnehmer nach Benutzername suchen..." class="mb-md">
+        <div id="admin-tipp-users-list" class="admin-user-list">
+          <p class="empty-hint">Lade Teilnehmer...</p>
+        </div>
+        <p id="admin-users-msg" class="status-msg"></p>
+      </div>
+    </div>
+
+    <!-- ADMIN BEREICH 3: ADMINS VERWALTEN -->
+    <div id="admin-section-admins" class="hidden">
+      <div class="admin-match-box">
+        <h4>Neuen Admin hinzufügen</h4>
+        <p class="subtitle text-sm-subtitle">
+          Hinzugefügte Admins können Fragen, Votings und das Tippspiel verwalten, haben aber <strong>keinen Zugriff</strong> auf diese Admin-Verwaltung und können keine weiteren Admins anlegen.
+        </p>
+
+        <form id="add-admin-form">
+          <label class="field-label" for="new-admin-name">Name / Rolle <span class="optional-tag">(optional)</span></label>
+          <input type="text" id="new-admin-name" maxlength="40" placeholder="z.B. Co-Trainer Max">
+
+          <label class="field-label" for="new-admin-email">E-Mail-Adresse des neuen Admins</label>
+          <input type="email" id="new-admin-email" placeholder="admin@beispiel.de" required>
+
+          <label class="field-label" for="new-admin-password">Passwort festlegen</label>
+          <input type="password" id="new-admin-password" minlength="6" placeholder="Mindestens 6 Zeichen" required>
+          <p class="field-hint">
+            Falls für diese E-Mail noch kein Login existiert, wird das Konto direkt mit diesem Passwort erstellt.
+          </p>
+
+          <button type="submit" id="add-admin-submit-btn">Admin hinzufügen</button>
+        </form>
+        <p id="add-admin-msg" class="status-msg"></p>
+      </div>
+
+      <div class="admin-match-box">
+        <div class="flex-between-center">
+          <h4 class="mt-0 mb-0">Aktive Admins</h4>
+          <span id="admin-accounts-count" class="count-badge">1 Admin</span>
+        </div>
+        <div id="admin-accounts-list" class="admin-user-list">
+          <p class="empty-hint">Lade Admins...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. IMPRESSUM-FENSTER -->
+  <div id="impressum-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" class="top-back-pill back-from-legal-btn">← Zurück</button>
+    </div>
+
+    <h1>Impressum</h1>
+    <p class="subtitle">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+
+    <div class="legal-section">
+      <h3>Anbieter &amp; Anschrift</h3>
+      <p>
+        Noah Elias Hoppe<br>
+        25495 Kummerfeld<br>
+        Deutschland
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>Kontakt</h3>
+      <p>
+        E-Mail: <a href="mailto:fragederwoche@gmx.net">fragederwoche@gmx.net</a><br>
+        Direkter Kontakt: Über das <button type="button" id="open-form-from-impressum" class="inline-link-btn">Nachrichten- &amp; Fragenformular</button> auf dieser Website (Antwort erfolgt kurzfristig elektronisch).
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+      <p>
+        Noah Elias Hoppe<br>
+        25495 Kummerfeld<br>
+        Deutschland
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>Hinweis zum Angebot</h3>
+      <p>
+        Dies ist eine nicht-kommerzielle Fan- und Teamseite rund um die Handballmannschaften des Elmshorner HT. Das integrierte Fan-Tippspiel ist vollständig kostenlos und findet ohne Geldeinsatz sowie ohne Gewinn- oder Sachpreise statt.
+      </p>
+    </div>
+  </div>
+
+  <!-- 10. DATENSCHUTZERKLÄRUNG-FENSTER -->
+  <div id="datenschutz-view" class="container hidden">
+    <div class="brand-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="Elmshorner HT Logo" class="club-logo">
+        <span class="club-name">Elmshorner HT</span>
+      </div>
+      <button type="button" class="top-back-pill back-from-legal-btn">← Zurück</button>
+    </div>
+
+    <h1>Datenschutzerklärung</h1>
+    <p class="subtitle">Informationen zur Datenverarbeitung nach Art. 13 DSGVO</p>
+
+    <div class="legal-section">
+      <h3>1. Verantwortlicher</h3>
+      <p>
+        Verantwortlicher für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br><br>
+        Noah Elias Hoppe<br>
+        25495 Kummerfeld, Deutschland<br>
+        E-Mail: <a href="mailto:fragederwoche@gmx.net">fragederwoche@gmx.net</a>
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>2. Hosting über GitHub Pages</h3>
+      <p>
+        Diese Website wird über <strong>GitHub Pages</strong> (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Seite erfasst der Server automatisch technisch notwendige Verbindungsdaten (insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp und Betriebssystem) in Server-Logfiles, um die Website sicher auszuliefern.
+      </p>
+      <p>
+        Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und stabilen Bereitstellung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert.
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>3. Datenbank &amp; Tippspiel (Google Firebase)</h3>
+      <p>
+        Für das Einreichen von Fragen und Challenge-Ideen, die Durchführung der Votings sowie die Nutzerkonten und Spieltipps im Fan-Tippspiel nutzen wir <strong>Google Firebase</strong> (Cloud Firestore und Firebase Authentication), einen Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft: Google LLC, USA; zertifiziert unter dem EU-US Data Privacy Framework).
+      </p>
+      <ul>
+        <li><strong>Fragen, Challenge-Ideen &amp; Votings:</strong> Gespeichert werden dein eingegebener Text, die gewählte Kategorie, der Zeitstempel sowie dein freiwillig angegebener Name (oder „Anonym“). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</li>
+        <li><strong>Fan-Tippspiel:</strong> Bei der Registrierung werden dein gewählter Benutzername, dein Passwort (kryptografisch verschlüsselt), deine abgegebenen Spieltipps, deine erspielten Punkte sowie – falls du sie freiwillig zur Passwort-Wiederherstellung angibst – deine E-Mail-Adresse gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Tippspiels) bzw. Art. 6 Abs. 1 lit. a DSGVO (freiwillige E-Mail-Angabe; bei Personen unter 16 Jahren nur mit Einwilligung der Erziehungsberechtigten gemäß Art. 8 DSGVO). Deine E-Mail-Adresse wird nicht in der öffentlichen Tabelle angezeigt und kann jederzeit in deinen Kontoeinstellungen entfernt werden.</li>
+        <li><strong>Mannschaftskader im Tippspiel:</strong> Im Rahmen der Torschützen-Auswahl werden die Namen der Spieler der mA1 und mA2 angezeigt. Die Darstellung erfolgt datensparsam auf Grundlage der jeweiligen Einwilligung der Spieler bzw. deren Erziehungsberechtigten (Art. 6 Abs. 1 lit. a, Art. 8 DSGVO).</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h3>4. Lokale Speicherung im Browser (§ 25 TDDDG)</h3>
+      <p>
+        Diese Website setzt keine Werbe- oder Analyse-Tracker ein. Zur Verhinderung von Mehrfachabstimmungen beim Voting sowie zur Aufrechterhaltung deiner Tippspiel-Anmeldung werden ausschließlich technisch notwendige Informationen im lokalen Speicher deines Browsers (<code>localStorage</code> / IndexedDB) abgelegt (§ 25 Abs. 2 Nr. 2 TDDDG).
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>5. Speicherdauer &amp; Kontolöschung</h3>
+      <p>
+        Eingereichte Fragen und Voting-Beiträge bleiben gespeichert, bis sie nach Abschluss der jeweiligen Runde durch den Administrator gelöscht werden. Dein Tippspiel-Konto samt allen gespeicherten Tipps und Punkten kannst du jederzeit nach dem Login unter <strong>„Mein Konto“</strong> über die Schaltfläche <strong>„Tippspiel-Konto endgültig löschen“</strong> selbstständig und unwiderruflich entfernen.
+      </p>
+    </div>
+
+    <div class="legal-section">
+      <h3>6. Deine Rechte als betroffene Person</h3>
+      <p>
+        Du hast im Rahmen der gesetzlichen Vorgaben jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO).
+      </p>
+      <p>
+        Zudem steht dir ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu. Zuständig für Schleswig-Holstein ist das Unabhängige Landeszentrum für Datenschutz Schleswig-Holstein (ULD), Holstenstraße 98, 24103 Kiel.
+      </p>
+    </div>
+        <div class="legal-section">
+      <h3>7. Externe Links (handball.net)</h3>
+      <p>
+        Im Bereich des Fan-Tippspiels verlinken wir auf externe Spielpläne und Mannschaftsseiten bei <strong>handball.net</strong>. Erst wenn du einen solchen Link aktiv anklickst, wird eine Verbindung zu den Servern von handball.net hergestellt, wobei technisch bedingt deine IP-Adresse sowie Referrer-Informationen übertragen werden.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <a id="toggle-admin" class="handball-trigger" role="button" tabindex="0" aria-label="Handball">
+      <svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M11.1 8.7 Q 21 24 11.1 39.3"/>
+        <path d="M36.9 8.7 Q 27 24 36.9 39.3"/>
+        <path d="M16.5 19 Q 24 15 31.5 19"/>
+        <path d="M16.5 29 Q 24 33 31.5 29"/>
+      </svg>
+    </a>
+  </footer>
+
+  <nav class="legal-links" aria-label="Rechtliche Hinweise">
+    <button type="button" id="open-impressum-btn" class="legal-link-btn">Impressum</button>
+    <span class="legal-sep">|</span>
+    <button type="button" id="open-datenschutz-btn" class="legal-link-btn">Datenschutz</button>
+  </nav>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
