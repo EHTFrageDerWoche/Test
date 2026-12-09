@@ -2,7 +2,8 @@ import { auth, getAdminRoleInfo } from "./js/firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { initFragenModule } from "./js/fragen.js";
 import { initVotingModule, updateVotingButtonLabels, loadVotingForCategory } from "./js/voting.js";
-import { initTippspielModule, refreshTippspielAuthState } from "./js/tippspiel.js";
+// TIPPSPIEL TEMPORÄR DEAKTIVIERT:
+// import { initTippspielModule, refreshTippspielAuthState } from "./js/tippspiel.js";
 import { initAdminModule, openAdminDashboard, handleAdminAuthStateChange } from "./js/admin.js";
 
 const VIEW_IDS = [
@@ -47,9 +48,10 @@ function bindNavigation() {
     updateVotingButtonLabels();
   });
 
-  bindNav("go-to-tippspiel-btn", "tippspiel-view", () => {
-    refreshTippspielAuthState();
-  });
+  // TIPPSPIEL TEMPORÄR DEAKTIVIERT:
+  // bindNav("go-to-tippspiel-btn", "tippspiel-view", () => {
+  //   refreshTippspielAuthState();
+  // });
 
   ["back-from-form", "back-from-votings-hub", "back-from-tippspiel", "back-to-home"].forEach((id) => {
     bindNav(id, "home-view", () => updateVotingButtonLabels());
@@ -104,26 +106,29 @@ document.addEventListener("DOMContentLoaded", () => {
   bindNavigation();
   initFragenModule();
   initVotingModule();
-  initTippspielModule();
+  // TIPPSPIEL TEMPORÄR DEAKTIVIERT:
+  // initTippspielModule();
   initAdminModule(showOnlyView);
 
   onAuthStateChanged(auth, async (user) => {
     await handleAdminAuthStateChange(user, showOnlyView);
-    const tippView = document.getElementById("tippspiel-view");
-    if (tippView && !tippView.classList.contains("hidden")) {
-      await refreshTippspielAuthState();
-    }
+    // TIPPSPIEL TEMPORÄR DEAKTIVIERT:
+    // const tippView = document.getElementById("tippspiel-view");
+    // if (tippView && !tippView.classList.contains("hidden")) {
+    //   await refreshTippspielAuthState();
+    // }
   });
 
-  window.addEventListener("focus", async () => {
-    const tippView = document.getElementById("tippspiel-view");
-    if (auth.currentUser && tippView && !tippView.classList.contains("hidden")) {
-      try {
-        await auth.currentUser.reload();
-        await refreshTippspielAuthState();
-      } catch (err) {
-        console.warn("Status-Aktualisierung beim Fokus-Wechsel übersprungen:", err);
-      }
-    }
-  });
+  // TIPPSPIEL TEMPORÄR DEAKTIVIERT:
+  // window.addEventListener("focus", async () => {
+  //   const tippView = document.getElementById("tippspiel-view");
+  //   if (auth.currentUser && tippView && !tippView.classList.contains("hidden")) {
+  //     try {
+  //       await auth.currentUser.reload();
+  //       await refreshTippspielAuthState();
+  //     } catch (err) {
+  //       console.warn("Status-Aktualisierung beim Fokus-Wechsel übersprungen:", err);
+  //     }
+  //   }
+  // });
 });

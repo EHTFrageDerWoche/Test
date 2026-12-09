@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elmshorner HT – Team-Zone, Votings &amp; Tippspiel</title>
+  <title>Elmshorner HT – Team-Zone &amp; Votings</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
     </div>
 
     <h1>Was geht ab beim EHT? 🤾‍♂️</h1>
-    <p class="subtitle">Drop deine Fragen &amp; Challenge-Ideen, stimm bei den Votings ab oder tipp die Spiele unserer mA1 &amp; mA2.</p>
+        <p class="subtitle">Drop deine Fragen &amp; Challenge-Ideen oder stimm bei den Votings ab.</p>
 
     <div class="home-choice-grid">
       <button type="button" id="go-to-form-btn" class="home-choice-card primary-card">
@@ -39,7 +39,7 @@
         <span class="choice-cta">Zu den Votings →</span>
       </button>
 
-      <button type="button" id="go-to-tippspiel-btn" class="home-choice-card secondary-card full-span">
+      <button type="button" id="go-to-tippspiel-btn" class="home-choice-card secondary-card full-span hidden">
         <span class="choice-emoji-badge" aria-hidden="true">🎯</span>
         <span class="home-choice-title">Fan-Tippspiel (mA1 &amp; mA2)</span>
         <span class="home-choice-desc">Tippe Ergebnis &amp; Top-Torschützen zum nächsten Spiel – kostenlos &amp; ohne Einsatz!</span>
@@ -327,7 +327,7 @@
             </div>
 
             <div id="acc-remove-email-box" class="email-remove-divider hidden">
-              label class="field-label text-danger-label">E-Mail-Adresse wieder löschen</label>
+              <label class="field-label text-danger-label">E-Mail-Adresse wieder löschen</label>
               <p class="sub-desc mb-sm">
                 Entfernt deine E-Mail-Adresse aus deinem Konto. Danach meldest du dich wieder ausschließlich mit deinem Benutzernamen (<strong>@<span id="acc-remove-username-hint">Fan</span></strong>) an.
               </p>
@@ -474,7 +474,7 @@
 
     <div id="admin-tabs-bar" class="segmented-tabs">
       <button type="button" id="admin-tab-questions" class="segmented-tab active">Fragen &amp; Votings</button>
-      <button type="button" id="admin-tab-tippspiel" class="segmented-tab">Tippspiel (mA1 &amp; mA2)</button>
+      <button type="button" id="admin-tab-tippspiel" class="segmented-tab hidden">Tippspiel (mA1 &amp; mA2)</button>
       <button type="button" id="admin-tab-admins" class="segmented-tab hidden">Admins</button>
     </div>
 
@@ -628,7 +628,7 @@
       <!-- TIPPSPIEL-TEILNEHMER VERWALTEN -->
       <div class="admin-match-box">
         <div class="flex-between-center">
-          <h4 class="mt-0 mb-0">
+          <h4 class="mt-0 mb-0">Registrierte Teilnehmer</h4>
           <span id="admin-tipp-users-count" class="count-badge">0 Teilnehmer</span>
         </div>
         <input type="text" id="admin-tipp-user-search" placeholder="Teilnehmer nach Benutzername suchen..." class="mb-md">
